@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Service | Swiggy Instamart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  <style>
+    /* General Reset & Theme */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #f3f8ff);
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 20px;
+      color: #0277bd;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0288d1;
+    }
+
+    .logo span {
+      color: #fc8019;
+    }
+
+    .close-btn {
+      background: #e57373;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: #0277bd;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Service Summary */
+    .service-summary {
+      display: flex;
+      align-items: center;
+      background: #f8fdff;
+      border: 1px solid #bbdefb;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 25px;
+    }
+
+    .service-icon {
+      margin-right: 15px;
+    }
+
+    .service-icon img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+    }
+
+    .service-details h2 {
+      color: #0277bd;
+      margin-bottom: 4px;
+      font-size: 1.2rem;
+    }
+
+    .service-details p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #0277bd;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #bbdefb;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #f8fdff;
+    }
+
+    /* Time Slot */
+    .time-options {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .time-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 12px;
+      background: #e3f2fd;
+      border: 1px solid #90caf9;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .time-btn:hover,
+    .time-btn.selected {
+      background: #0288d1;
+      color: white;
+      border-color: #0288d1;
+    }
+
+    /* Quote */
+    .quote-box {
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 20px 0;
+      font-size: 1.1rem;
+      color: #2e7d32;
+      text-align: center;
+    }
+
+    /* Tracking Preview */
+    .tracking-preview {
+      margin-top: 30px;
+      padding: 15px;
+      background: #f0f8ff;
+      border-radius: 10px;
+      border: 1px dashed #90caf9;
+      text-align: center;
+    }
+
+    .tracking-preview h3 {
+      color: #0277bd;
+      font-size: 1.2rem;
+    }
+
+    .eta {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #0288d1;
+      margin: 10px 0;
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #0288d1;
+      color: white;
+    }
+
+    .btn-outline {
+      background: #f8fdff;
+      color: #0288d1;
+      border: 1px solid #0288d1;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .service-summary {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .service-icon {
+        margin-bottom: 10px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo">🚚 Swiggy <span>Instamart</span></div>
+      <button class="close-btn" onclick="window.history.back()">Close</button>
+    </header>
+
+    <h1>Book Service Instantly</h1>
+
+    <!-- Service Summary with Real Icon -->
+    <div class="service-summary">
+      <div class="service-icon">
+        <img
+          src="https://plus.unsplash.com/premium_photo-1677683508374-a6f50382eb66?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          alt="Plumber" width="0" height="60" style="width: 100px;border-radius: 10px;">
+      </div>
+      <div class="service-details">
+        <h2>Room Cleaning Service</h2>
+        <p>Fix leaks, taps, drainage & more — at your doorstep in 30–60 mins</p>
+      </div>
+    </div>
+
+    <!-- Address Selection -->
+    <div class="form-group">
+      <label for="address">Select Address</label>
+      <select id="address">
+        <option value="home">HomeAsd, 123 Main St, Mumbai</option>
+        <option value="office">Office, Bandra Tech Park, Mumbai</option>
+        <option value="other">+ Add New Address</option>
+      </select>
+    </div>
+
+    <!-- Preferred Time Slot -->
+    <div class="form-group">
+      <label>Preferred Time Slot</label>
+      <div class="time-options">
+        <div class="time-btn selected">30–45 mins</div>
+        <div class="time-btn">45–60 mins</div>
+      </div>
+    </div>
+
+    
+    <div class="form-group">
+      <label>Select the number of room(s): </label>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault1">
+        <label class="form-check-label" for="radioDefault1"  style="padding-left: 10px;">
+          1 Room - <span class="room-price">₹200</span>
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault2" checked>
+        <label class="form-check-label" for="radioDefault2" style="padding-left: 10px;">
+          2 Rooms - <span class="room-price">₹350</span>
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault3" checked>
+        <label class="form-check-label" for="radioDefault3" style="padding-left: 10px;">
+          3 Rooms - <span class="room-price">₹500</span>
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault3" checked>
+        <label class="form-check-label" for="radioDefault3" style="padding-left: 10px;">
+          More than 3 rooms - <span class="room-price">₹150/room</span>
+        </label>
+      </div>
+
+    </div>
+    <!-- Instant Quote -->
+    <!-- <div class="quote-box">
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault1">
+        <label class="form-check-label" for="radioDefault1">
+          Default radio
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault2" checked>
+        <label class="form-check-label" for="radioDefault2">
+          Default checked radio
+        </label>
+      </div>
+    </div> -->
+
+    <!-- Tracking Preview -->
+    <!-- <div class="tracking-preview">
+      <h3>Live Technician Tracking</h3>
+      <p>Get real-time updates once booked</p>
+      <div class="eta">Arrival: 10:45 AM</div>
+    </div> -->
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button class="btn btn-outline">Save for Later</button>
+      <button class="btn btn-primary">Confirm & Book</button>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
